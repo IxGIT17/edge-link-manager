@@ -1,0 +1,7 @@
+.nuxt
+.output
+.vercel
+node_modules
+dist
+pnpm-lock.yaml
+package-lock.json

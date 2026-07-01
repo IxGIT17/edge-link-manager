@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Theme tokens. Dark is the DEFAULT (spec text), light is a toggle (image_0.png look).
+ * Values are space-separated RGB channels so Tailwind's `/ <alpha-value>` works.
+ */
+:root {
+  /* Dark (default) */
+  --bg: 11 18 32; /* #0b1220 */
+  --surface: 17 25 40; /* #111928 */
+  --surface-2: 23 32 50; /* #172032 */
+  --border: 38 50 71; /* #263247 */
+  --text: 226 232 240; /* #e2e8f0 */
+  --text-muted: 148 163 184; /* #94a3b8 */
+  --brand: 59 130 246; /* #3b82f6 */
+  --brand-soft: 30 58 138; /* #1e3a8a */
+  --ok: 34 197 94; /* #22c55e */
+  --accent: 168 85 247; /* #a855f7 */
+  --warn: 234 179 8; /* #eab308 */
+  --danger: 239 68 68; /* #ef4444 */
+  color-scheme: dark;
+}
+
+:root.light {
+  /* Light (matches image_0.png) */
+  --bg: 247 248 250; /* #f7f8fa */
+  --surface: 255 255 255; /* #ffffff */
+  --surface-2: 248 250 252; /* #f8fafc */
+  --border: 226 232 240; /* #e2e8f0 */
+  --text: 15 23 42; /* #0f172a */
+  --text-muted: 100 116 139; /* #64748b */
+  --brand: 37 99 235; /* #2563eb */
+  --brand-soft: 219 234 254; /* #dbeafe */
+  --ok: 22 163 74; /* #16a34a */
+  --accent: 124 58 237; /* #7c3aed */
+  --warn: 202 138 4; /* #ca8a04 */
+  --danger: 220 38 38; /* #dc2626 */
+  color-scheme: light;
+}
+
+html,
+body,
+#__nuxt {
+  height: 100%;
+}
+
+body {
+  @apply bg-base text-content font-sans antialiased;
+}
+
+/* Immediate hover feedback everywhere (perf requirement: feels instantaneous). */
+* {
+  transition-duration: 0ms;
+}
+a,
+button,
+[role='button'],
+.hoverable {
+  transition: background-color 90ms ease, border-color 90ms ease, color 90ms ease;
+}
+
+/* Accessible focus ring. */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--brand));
+  outline-offset: 2px;
+}
+
+/* Thin, technical scrollbars. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--border)) transparent;
+}

@@ -1,0 +1,31 @@
+# Nuxt / Nitro
+.nuxt
+.output
+.data
+.nitro
+.cache
+dist
+
+# Vercel
+.vercel
+
+# Dependencies
+node_modules
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Local libSQL files (if any)
+*.db
+*.db-shm
+*.db-wal
+
+# Editor / OS
+.DS_Store
+.idea
